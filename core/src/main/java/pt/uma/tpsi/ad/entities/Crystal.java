@@ -1,27 +1,29 @@
 package pt.uma.tpsi.ad.entities;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import pt.uma.tpsi.ad.game.Animator;
 
-/** TODO: design and implement a collectible crystal. */
-public class Crystal {
-    private final SpriteBatch batch;
-    private Texture texture;
-
-    public Crystal(SpriteBatch batch) { this.batch = batch; }
-
-    public void create() {
-        texture = new Texture(Gdx.files.internal("crystal.png"));
+public class Crystal extends FallingItem {
+    public Crystal(int screenWidth, int screenHeight) {
+        super(screenWidth, screenHeight);
     }
 
-    public void update(float delta) {
-        // O cristal fica parado à espera de ser recolhido.
+    @Override
+    public void create(SpriteBatch batch) {
+        animator = new Animator(batch, "crystal.png", 4, 1);
+        animator.create();
+        updateBoundingBox();
     }
 
+    @Override
     public void render() {
-        batch.draw(texture, 800, 100, 80, 80);
+        animator.render((int) x, (int) y);
     }
 
-    public void dispose() { texture.dispose(); }
+    @Override
+    public int getScoreValue() { return 10; }
+
+    @Override
+    public int getDamageValue() { return 0; }
 }

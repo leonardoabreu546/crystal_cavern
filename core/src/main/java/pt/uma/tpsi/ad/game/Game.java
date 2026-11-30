@@ -30,12 +30,12 @@ public class Game extends ApplicationAdapter {
             Gdx.files.internal("gamefont.png"), false);
         player = new Player(batch);
         player.create();
-        creature = new Creature(batch);
-        creature.create();
+        creature = new Creature(1280, 720);
+        creature.create(batch);
         rock = new Rock(batch);
         rock.create();
-        crystal = new Crystal(batch);
-        crystal.create();
+        crystal = new Crystal(1280, 720);
+        crystal.create(batch);
         platform = new Platform(batch, 800, 100);
         platform.create();
     }

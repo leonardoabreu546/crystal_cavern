@@ -38,4 +38,10 @@ public abstract class AnimatedSprite {
     public Rectangle getBoundingBox() { return boundingBox; }
     public boolean isCollided() { return collided; }
     public void setCollided(boolean collided) { this.collided = collided; }
+
+    public void dispose() {
+        if (animator != null) {
+            animator.dispose();
+        }
+    }
 }
