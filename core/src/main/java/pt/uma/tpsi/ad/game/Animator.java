@@ -1,4 +1,4 @@
-package pt.uma.arq.game;
+package pt.uma.tpsi.ad.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;

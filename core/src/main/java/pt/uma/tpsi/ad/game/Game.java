@@ -8,6 +8,8 @@ import pt.uma.tpsi.ad.entities.Creature;
 import pt.uma.tpsi.ad.entities.Player;
 import pt.uma.tpsi.ad.entities.Rock;
 import pt.uma.tpsi.ad.entities.Crystal;
+import pt.uma.tpsi.ad.entities.Platform;
+
 
 public class Game extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -17,6 +19,7 @@ public class Game extends ApplicationAdapter {
     private Creature creature;
     private Rock rock;
     private Crystal crystal;
+    private Platform platform;
 
     @Override
     public void create() {
@@ -33,6 +36,8 @@ public class Game extends ApplicationAdapter {
         rock.create();
         crystal = new Crystal(batch);
         crystal.create();
+        platform = new Platform(batch, 800, 100);
+        platform.create();
     }
 
     @Override
@@ -49,7 +54,7 @@ public class Game extends ApplicationAdapter {
         creature.render();
         rock.render();
         crystal.render();
-
+        platform.render();
         batch.end();
 
     }
@@ -59,6 +64,7 @@ public class Game extends ApplicationAdapter {
         backgroundManagement.dispose();
         rock.dispose();
         crystal.dispose();
+        platform.dispose();
         font.dispose();
         batch.dispose();
     }
