@@ -32,6 +32,11 @@ public class Player {
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
             x -= SPEED * delta;
         }
+        // limites do ecrã
+        float minX = 0;
+        float maxX = 1280 - animator.getWidth();
+        if (x < minX) x = minX;
+        if (x > maxX) x = maxX;
     }
 
     public void render() {
