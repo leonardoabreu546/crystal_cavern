@@ -22,8 +22,12 @@ public class Crystal extends FallingItem {
     }
 
     @Override
-    public int getScoreValue() { return 10; }
+    public int getScoreValue() {
+        return 10;
+    }
 
     @Override
-    public int getDamageValue() { return 0; }
+    public int getDamageValue() {
+        return 0;
+    }
 }

@@ -22,7 +22,7 @@ public class Platform {
     }
 
     public void update(float delta) {
-        // O cristal fica parado à espera de ser recolhido.
+        // A plataforma fica parado à espera de ser recolhido.
     }
 
     public void render() {
