@@ -1,0 +1,41 @@
+package pt.uma.tpsi.ad.entities;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import pt.uma.tpsi.ad.game.Animator;
+
+/** TODO: design and implement the player. */
+public class Player {
+    private final SpriteBatch batch;
+    private Animator animator;
+    private float x;
+    private final int y;
+    private static final float SPEED = 300f;
+
+    public Player(SpriteBatch batch) {
+        this.batch=batch;
+        this.x=100;
+        this.y=10;
+    }
+
+    public void create() {
+        // TODO: initialize the player.
+        animator=new Animator(batch,"player.png",4,1);
+        animator.create();
+    }
+
+    public void update(float delta) {
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+            x += SPEED * delta;
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+            x -= SPEED * delta;
+        }
+    }
+
+    public void render() {
+        // TODO: draw the player.
+        animator.render((int) x,y);
+    }
+}
