@@ -1,30 +1,28 @@
 package pt.uma.tpsi.ad.entities;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import pt.uma.tpsi.ad.game.Animator;
 
-/** TODO: design and implement a falling rock. */
-public class Rock {
-    private final SpriteBatch batch;
-    private Texture texture;
-    private float x = 500;
-    private float y = 100;
-
-    public Rock(SpriteBatch batch) { this.batch = batch; }
-
-    public void create() {
-        texture = new Texture(Gdx.files.internal("rock.png"));
+public class Rock extends FallingItem {
+    public Rock(int screenWidth, int screenHeight) {
+        super(screenWidth, screenHeight);
     }
 
-    public void update(float delta) {
-        y -= 100 * delta;
-        if (y < 0) y = 650;
+    @Override
+    public void create(SpriteBatch batch) {
+        animator = new Animator(batch, "rock.png", 4, 1);
+        animator.create();
+        updateBoundingBox();
     }
 
+    @Override
     public void render() {
-        batch.draw(texture, x, y, 80, 80);
+        animator.render((int) x, (int) y);
     }
 
-    public void dispose() { texture.dispose(); }
+    @Override
+    public int getScoreValue() { return 0; }
+
+    @Override
+    public int getDamageValue() { return 1; }
 }

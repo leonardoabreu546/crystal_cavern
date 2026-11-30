@@ -32,8 +32,8 @@ public class Game extends ApplicationAdapter {
         player.create();
         creature = new Creature(1280, 720);
         creature.create(batch);
-        rock = new Rock(batch);
-        rock.create();
+        rock = new Rock(1280, 720);
+        rock.create(batch);
         crystal = new Crystal(1280, 720);
         crystal.create(batch);
         platform = new Platform(batch, 800, 100);
