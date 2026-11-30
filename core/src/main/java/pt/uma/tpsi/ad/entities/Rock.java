@@ -4,10 +4,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import pt.uma.tpsi.ad.game.Animator;
 
 public class Rock extends FallingItem {
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
     public Rock(int screenWidth, int screenHeight) {
         super(screenWidth, screenHeight);
     }
@@ -25,20 +22,8 @@ public class Rock extends FallingItem {
     }
 
     @Override
-<<<<<<< Updated upstream
     public int getScoreValue() { return 0; }
 
     @Override
     public int getDamageValue() { return 1; }
 }
-=======
-    public int getScoreValue() {
-        return 0;
-    }
-
-    @Override
-    public int getDamageValue() {
-        return 1;
-    }
-}
->>>>>>> Stashed changes
