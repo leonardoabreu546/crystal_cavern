@@ -6,12 +6,16 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import pt.uma.tpsi.ad.game.Animator;
 
 /** TODO: design and implement the player. */
-public class Player {
+public class Player extends AnimatedSprite{
     private final SpriteBatch batch;
     private Animator animator;
     private float x;
     private final int y;
     private static final float SPEED = 300f;
+    private static final gravity =-1500f;
+    private static final int max_lifes=3;
+    private static final jump_speed=600f;
+    private static final float SCREEN_WIDTH = 1280f;
 
     public Player(SpriteBatch batch) {
         this.batch=batch;

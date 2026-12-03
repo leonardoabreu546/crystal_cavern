@@ -9,20 +9,24 @@ public abstract class AnimatedSprite {
     protected float x, y;
     protected Rectangle boundingBox;
     protected boolean collided;
+    protected SpriteBatch batch;
 
     public AnimatedSprite() {
         this.boundingBox = new Rectangle();
         this.collided = false;
     }
 
-    public abstract void create(SpriteBatch batch);
+    public void create(SpriteBatch batch){
+        this.batch = batch;
+    }
 
     public abstract void update(float delta);
 
     public abstract void render();
 
     public boolean collidedWith(AnimatedSprite other) {
-        return this.boundingBox.overlaps(other.boundingBox);
+        collided = this.boundingBox.overlaps(other.boundingBox);
+        return collided;
     }
 
     public void updateBoundingBox() {
