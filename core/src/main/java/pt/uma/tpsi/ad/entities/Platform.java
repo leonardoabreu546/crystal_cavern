@@ -26,7 +26,7 @@ public class Platform {
     }
 
     public void render() {
-        batch.draw(texture, x, y, 80, 80);
+        batch.draw(texture, x, y);
     }
 
     public void dispose() {
