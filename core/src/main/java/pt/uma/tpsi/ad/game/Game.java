@@ -25,7 +25,7 @@ public class Game extends ApplicationAdapter {
         font = new BitmapFont(Gdx.files.internal("gamefont.fnt"),
             Gdx.files.internal("gamefont.png"), false);
         player = new Player(batch);
-        player.create();
+        player.create(batch);
         platform = new Platform(batch, 800, 100);
         platform.create();
         itemManager = new ItemManager(batch);
