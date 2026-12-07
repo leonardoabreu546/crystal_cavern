@@ -13,6 +13,8 @@ public class Rock extends FallingItem {
     public void create(SpriteBatch batch) {
         animator = new Animator(batch, "rock.png", 4, 1);
         animator.create();
+        // Recortar BoundingBox
+        setInsets(18f, 18f, 35f, 35f);
         updateBoundingBox();
     }
 

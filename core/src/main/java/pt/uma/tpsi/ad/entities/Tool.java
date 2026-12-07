@@ -16,13 +16,26 @@ public class Tool extends AnimatedSprite {
     public void create(SpriteBatch batch) {
         animator = new Animator(batch, "tool.png", 4, 1);
         animator.create();
+        setInsets(25f, 25f, 55f, 55f);
         updateBoundingBox();
     }
 
-    public void launch(float playerX, float playerY, float playerWidth, float playerHeight, boolean facingRight) {
-        // sai da mão: lado do player, centro vertical alinhado
-        this.x = facingRight ? playerX + playerWidth : playerX - boundingBox.width;
-        this.y = playerY + playerHeight / 2f - boundingBox.height / 2f;
+    public void launch(float visualX, float visualY, float visualW, float visualH, boolean facingRight) {
+        // visualX/visualY = canto inferior-esquerdo da área visual do player
+        // visualW/visualH = largura/altura da área visual do player
+        float toolW = animator.getWidth();
+        float toolH = animator.getHeight();
+
+        if (facingRight) {
+            // sai da mão direita: borda visual direita do player
+            this.x = visualX + visualW;
+        } else {
+            // sai da mão esquerda: borda visual esquerda do player - largura do tool
+            this.x = visualX - toolW;
+        }
+        // centro vertical alinhado com centro visual do player
+        this.y = visualY + visualH / 2f - toolH / 2f;
+
         this.velocityY = SPEED;
         this.active = true;
         this.collided = false;
@@ -32,7 +45,7 @@ public class Tool extends AnimatedSprite {
     @Override
     public void update(float delta) {
         if (!active) return;
-        
+
         y += velocityY * delta;
         updateBoundingBox();
 

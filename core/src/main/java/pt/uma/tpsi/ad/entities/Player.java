@@ -31,6 +31,8 @@ public class Player extends AnimatedSprite {
     public void create(SpriteBatch batch) {
         animator = new Animator(batch, "player.png", 4, 1);
         animator.create();
+        // Recortar BoundingBox
+        setInsets(30f, 30f, 28f, 18f);
         updateBoundingBox();
         tool = new Tool();
         tool.create(batch);
@@ -75,7 +77,12 @@ public class Player extends AnimatedSprite {
 
         // lançar ferramenta (espaço)
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) && tool != null && !tool.isActive()) {
-            tool.launch(x, y, animator.getWidth(), animator.getHeight(), facingRight);
+            // bounds visuais do player (área real do sprite)
+            float visualX = x + insetLeft;
+            float visualY = y + insetBottom;
+            float visualW = animator.getWidth() - insetLeft - insetRight;
+            float visualH = animator.getHeight() - insetTop - insetBottom;
+            tool.launch(visualX, visualY, visualW, visualH, facingRight);
         }
 
         // atualizar ferramenta

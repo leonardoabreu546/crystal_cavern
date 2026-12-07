@@ -13,6 +13,8 @@ public class Crystal extends FallingItem {
     public void create(SpriteBatch batch) {
         animator = new Animator(batch, "crystal.png", 4, 1);
         animator.create();
+        // Recortar BoundingBox
+        setInsets(15f, 15f, 10f, 10f);
         updateBoundingBox();
     }
 

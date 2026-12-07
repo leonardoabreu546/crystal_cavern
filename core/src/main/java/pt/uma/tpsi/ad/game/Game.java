@@ -37,6 +37,7 @@ public class Game extends ApplicationAdapter {
         float delta = Gdx.graphics.getDeltaTime();
         player.update(delta);
         itemManager.update(delta);
+
         batch.begin();
         backgroundManagement.render(batch);
         font.draw(batch, "Crystal Cavern - ponto de partida", 24, 690);
@@ -44,7 +45,6 @@ public class Game extends ApplicationAdapter {
         itemManager.render();
         platform.render();
         batch.end();
-
     }
 
     @Override

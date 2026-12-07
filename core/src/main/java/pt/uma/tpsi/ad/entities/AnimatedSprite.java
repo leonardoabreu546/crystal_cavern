@@ -10,6 +10,8 @@ public abstract class AnimatedSprite {
     protected Rectangle boundingBox;
     protected boolean collided;
     protected SpriteBatch batch;
+    // insets para ajustar bounding box ao visual real
+    protected float insetLeft = 0, insetRight = 0, insetTop = 0, insetBottom = 0;
 
     public AnimatedSprite() {
         this.boundingBox = new Rectangle();
@@ -31,8 +33,22 @@ public abstract class AnimatedSprite {
 
     public void updateBoundingBox() {
         if (animator != null) {
-            boundingBox.set(x, y, animator.getWidth(), animator.getHeight());
+            float w = animator.getWidth();
+            float h = animator.getHeight();
+            boundingBox.set(
+                x + insetLeft,
+                y + insetBottom,
+                w - insetLeft - insetRight,
+                h - insetTop - insetBottom
+            );
         }
+    }
+
+    protected void setInsets(float left, float right, float top, float bottom) {
+        this.insetLeft = left;
+        this.insetRight = right;
+        this.insetTop = top;
+        this.insetBottom = bottom;
     }
 
     public float getX() { return x; }

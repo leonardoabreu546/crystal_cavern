@@ -12,6 +12,8 @@ public class Creature extends FallingItem {
     public void create(SpriteBatch batch) {
         animator = new Animator(batch, "creature.png", 4, 1);
         animator.create();
+        // Recortar BoundingBox
+        setInsets(15f, 15f, 10f, 10f);
         updateBoundingBox();
     }
 
