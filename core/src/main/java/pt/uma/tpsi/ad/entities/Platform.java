@@ -4,31 +4,40 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class Platform {
+public class Platform extends AnimatedSprite {
     private final SpriteBatch batch;
     private Texture texture;
-    private final int x;
-    private final int y;
 
-
-    public Platform(SpriteBatch batch,int x,int y) {
+    public Platform(SpriteBatch batch, float x, float y) {
         this.batch = batch;
-        this.x=x;
-        this.y=y;
+        this.x = x;
+        this.y = y;
     }
 
     public void create() {
         texture = new Texture(Gdx.files.internal("platform.png"));
+        boundingBox.set(x, y, texture.getWidth(), texture.getHeight());
     }
 
+    @Override
+    public void create(SpriteBatch batch) {
+        create();
+    }
+
+    @Override
     public void update(float delta) {
-        // A plataforma fica parado à espera de ser recolhido.
     }
 
+    @Override
     public void render() {
         batch.draw(texture, x, y);
     }
 
+    public float getTop() {
+        return y + texture.getHeight();
+    }
+
+    @Override
     public void dispose() {
         texture.dispose();
     }

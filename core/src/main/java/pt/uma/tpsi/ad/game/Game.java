@@ -8,6 +8,8 @@ import pt.uma.tpsi.ad.entities.ItemManager;
 import pt.uma.tpsi.ad.entities.Platform;
 import pt.uma.tpsi.ad.entities.Player;
 
+import java.util.ArrayList;
+import java.util.List;
 
 public class Game extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -15,6 +17,7 @@ public class Game extends ApplicationAdapter {
     private BitmapFont font;
     private Player player;
     private Platform platform;
+    private final List<Platform> platforms = new ArrayList<>();   // <-- NOVO
     private ItemManager itemManager;
 
     @Override
@@ -26,8 +29,10 @@ public class Game extends ApplicationAdapter {
             Gdx.files.internal("gamefont.png"), false);
         player = new Player(batch);
         player.create(batch);
-        platform = new Platform(batch, 800, 100);
+        platform = new Platform(batch, 800, 150);
         platform.create();
+        platforms.add(platform);
+        player.setPlatforms(platforms);
         itemManager = new ItemManager(batch);
         itemManager.create();
     }
@@ -41,9 +46,9 @@ public class Game extends ApplicationAdapter {
         batch.begin();
         backgroundManagement.render(batch);
         font.draw(batch, "Crystal Cavern - ponto de partida", 24, 690);
+        platform.render();
         player.render();
         itemManager.render();
-        platform.render();
         batch.end();
     }
 
