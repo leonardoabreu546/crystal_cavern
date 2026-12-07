@@ -7,6 +7,7 @@ public class Tool extends AnimatedSprite {
     private static final float SPEED = 1000f;
     private float velocityY;
     private boolean active = false;
+    private boolean facingRight = true;
 
     public Tool() {
         super();
@@ -21,17 +22,19 @@ public class Tool extends AnimatedSprite {
     }
 
     public void launch(float visualX, float visualY, float visualW, float visualH, boolean facingRight) {
+        this.facingRight = facingRight;
         // visualX/visualY = canto inferior-esquerdo da área visual do player
         // visualW/visualH = largura/altura da área visual do player
         float toolW = animator.getWidth();
         float toolH = animator.getHeight();
+        final float HAND_OFFSET = 25f; // recuo da mão (mesmo nos dois lados)
 
         if (facingRight) {
-            // sai da mão direita: borda visual direita do player
-            this.x = visualX + visualW-25;
+            // sai da mão direita: borda visual direita do player - offset
+            this.x = visualX + visualW - HAND_OFFSET;
         } else {
-            // sai da mão esquerda: borda visual esquerda do player - largura do tool
-            this.x = visualX - toolW-25;
+            // sai da mão esquerda: borda visual esquerda do player + offset - largura do tool
+            this.x = visualX + HAND_OFFSET - toolW;
         }
         // centro vertical alinhado com centro visual do player
         this.y = visualY + visualH / 2f - toolH / 2f;
@@ -39,6 +42,8 @@ public class Tool extends AnimatedSprite {
         this.velocityY = SPEED;
         this.active = true;
         this.collided = false;
+        // virar a tool conforme direção
+        animator.setFlip(!facingRight);
         updateBoundingBox();
     }
 
