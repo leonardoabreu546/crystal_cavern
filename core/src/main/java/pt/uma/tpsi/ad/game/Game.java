@@ -17,7 +17,7 @@ public class Game extends ApplicationAdapter {
     private BitmapFont font;
     private Player player;
     private Platform platform;
-    private final List<Platform> platforms = new ArrayList<>();   // <-- NOVO
+    private final List<Platform> platforms = new ArrayList<>();
     private ItemManager itemManager;
 
     @Override

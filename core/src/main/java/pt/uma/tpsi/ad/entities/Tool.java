@@ -28,10 +28,10 @@ public class Tool extends AnimatedSprite {
 
         if (facingRight) {
             // sai da mão direita: borda visual direita do player
-            this.x = visualX + visualW;
+            this.x = visualX + visualW-25;
         } else {
             // sai da mão esquerda: borda visual esquerda do player - largura do tool
-            this.x = visualX - toolW;
+            this.x = visualX - toolW-25;
         }
         // centro vertical alinhado com centro visual do player
         this.y = visualY + visualH / 2f - toolH / 2f;
