@@ -13,7 +13,7 @@ public class Creature extends FallingItem {
         animator = new Animator(batch, "creature.png", 4, 1);
         animator.create();
         // Recortar BoundingBox
-        setInsets(15f, 15f, 10f, 10f);
+        setInsets(10f, 8f, 50f, 50f);
         updateBoundingBox();
     }
 

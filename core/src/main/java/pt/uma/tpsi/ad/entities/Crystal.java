@@ -14,7 +14,7 @@ public class Crystal extends FallingItem {
         animator = new Animator(batch, "crystal.png", 4, 1);
         animator.create();
         // Recortar BoundingBox
-        setInsets(15f, 15f, 10f, 10f);
+        setInsets(38f, 36f, 45f, 38f);
         updateBoundingBox();
     }
 
