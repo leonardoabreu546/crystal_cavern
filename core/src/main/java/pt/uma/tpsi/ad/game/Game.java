@@ -4,6 +4,8 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import pt.uma.tpsi.ad.entities.Crystal;
+import pt.uma.tpsi.ad.entities.FallingItem;
 import pt.uma.tpsi.ad.entities.ItemManager;
 import pt.uma.tpsi.ad.entities.Platform;
 import pt.uma.tpsi.ad.entities.Player;
@@ -43,9 +45,23 @@ public class Game extends ApplicationAdapter {
         player.update(delta);
         itemManager.update(delta);
 
+        // Colisão Player <-> Crystal
+        for (FallingItem item : itemManager.getItems()) {
+            if (item instanceof Crystal && player.collidedWith(item)) {
+                itemManager.removeItem(item);
+                player.addCrystal();
+                break;
+            }
+        }
+
         batch.begin();
         backgroundManagement.render(batch);
-        font.draw(batch, "Crystal Cavern - ponto de partida", 24, 690);
+        
+        // HUD
+        font.draw(batch, "Vidas: " + player.getLifes(), 24, 690);
+        font.draw(batch, "Pontos: " + player.getScore(), 24, 660);
+        font.draw(batch, "Cristais: " + player.getCrystalsCollected(), 24, 630);
+        
         platform.render();
         player.render();
         itemManager.render();
