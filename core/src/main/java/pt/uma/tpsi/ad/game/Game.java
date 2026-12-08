@@ -4,6 +4,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import pt.uma.tpsi.ad.entities.Creature;
 import pt.uma.tpsi.ad.entities.Crystal;
 import pt.uma.tpsi.ad.entities.FallingItem;
 import pt.uma.tpsi.ad.entities.ItemManager;
@@ -58,6 +59,15 @@ public class Game extends ApplicationAdapter {
         // Colisão Player <-> Rock (perde vida)
         for (FallingItem item : itemManager.getItems()) {
             if (item instanceof Rock && player.collidedWith(item)) {
+                itemManager.removeItem(item);
+                player.loseLife();
+                break;
+            }
+        }
+
+        // Colisão Player <-> Creature (perde vida)
+        for (FallingItem item : itemManager.getItems()) {
+            if (item instanceof Creature && player.collidedWith(item)) {
                 itemManager.removeItem(item);
                 player.loseLife();
                 break;
