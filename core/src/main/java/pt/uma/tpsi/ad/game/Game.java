@@ -9,6 +9,7 @@ import pt.uma.tpsi.ad.entities.FallingItem;
 import pt.uma.tpsi.ad.entities.ItemManager;
 import pt.uma.tpsi.ad.entities.Platform;
 import pt.uma.tpsi.ad.entities.Player;
+import pt.uma.tpsi.ad.entities.Rock;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,6 +51,15 @@ public class Game extends ApplicationAdapter {
             if (item instanceof Crystal && player.collidedWith(item)) {
                 itemManager.removeItem(item);
                 player.addCrystal();
+                break;
+            }
+        }
+
+        // Colisão Player <-> Rock (perde vida)
+        for (FallingItem item : itemManager.getItems()) {
+            if (item instanceof Rock && player.collidedWith(item)) {
+                itemManager.removeItem(item);
+                player.loseLife();
                 break;
             }
         }
