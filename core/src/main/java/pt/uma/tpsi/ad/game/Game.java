@@ -74,6 +74,18 @@ public class Game extends ApplicationAdapter {
             }
         }
 
+        // Colisão Tool <-> Creature (tool acerta criatura)
+        if (player.getTool() != null && player.getTool().isActive()) {
+            for (FallingItem item : itemManager.getItems()) {
+                if (item instanceof Creature && player.getTool().collidedWith(item)) {
+                    itemManager.removeItem(item);
+                    player.addScore(20); // +20 pontos por acertar criatura
+                    player.getTool().deactivate();
+                    break;
+                }
+            }
+        }
+
         batch.begin();
         backgroundManagement.render(batch);
         
