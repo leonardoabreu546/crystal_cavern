@@ -92,12 +92,16 @@ public class Game extends ApplicationAdapter {
                 }
             }
 
-            // Colisão Tool <-> Creature (tool acerta criatura)
+            // Colisão Tool <-> Creature ou Rock (tool acerta)
             if (player.getTool() != null && player.getTool().isActive()) {
                 for (FallingItem item : itemManager.getItems()) {
-                    if (item instanceof Creature && player.getTool().collidedWith(item)) {
+                    if ((item instanceof Creature || item instanceof Rock) && player.getTool().collidedWith(item)) {
                         itemManager.removeItem(item);
-                        player.addScore(20); // +20 pontos por acertar criatura
+                        if (item instanceof Creature) {
+                            player.addScore(20); // +20 pontos por acertar criatura
+                        } else {
+                            player.addScore(5);  // +5 pontos por destruir pedra
+                        }
                         player.getTool().deactivate();
                         break;
                     }
