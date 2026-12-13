@@ -19,7 +19,6 @@ public abstract class FallingItem extends AnimatedSprite {
         this.x = MathUtils.random(0, screenWidth - 80);
         this.y = screenHeight;
         this.speed = MathUtils.random(100f, 300f);
-        this.collided = false;
     }
 
     @Override

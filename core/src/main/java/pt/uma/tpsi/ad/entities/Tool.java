@@ -41,7 +41,6 @@ public class Tool extends AnimatedSprite {
 
         this.velocityY = SPEED;
         this.active = true;
-        this.collided = false;
         // virar a tool conforme direção
         animator.setFlip(!facingRight);
         updateBoundingBox();
