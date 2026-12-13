@@ -33,6 +33,7 @@ public class Player extends AnimatedSprite {
 
     @Override
     public void create(SpriteBatch batch) {
+        super.create(batch);
         animator = new Animator(batch, "player.png", 4, 1);
         animator.create();
         setInsets(30f, 30f, 28f, 18f);
