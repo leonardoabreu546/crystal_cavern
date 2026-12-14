@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import pt.uma.tpsi.ad.entities.Creature;
 import pt.uma.tpsi.ad.entities.Crystal;
 import pt.uma.tpsi.ad.entities.FallingItem;
+import pt.uma.tpsi.ad.entities.Hud;
 import pt.uma.tpsi.ad.entities.ItemManager;
 import pt.uma.tpsi.ad.entities.Platform;
 import pt.uma.tpsi.ad.entities.Player;
@@ -19,6 +20,7 @@ public class Game extends ApplicationAdapter {
     private SpriteBatch batch;
     private BackgroundManagement backgroundManagement;
     private BitmapFont font;
+    private Hud hud;
     private Player player;
     private Platform platform;
     private final List<Platform> platforms = new ArrayList<>();
@@ -33,6 +35,7 @@ public class Game extends ApplicationAdapter {
         backgroundManagement = new BackgroundManagement(batch);
         font = new BitmapFont(Gdx.files.internal("gamefont.fnt"),
             Gdx.files.internal("gamefont.png"), false);
+        hud = new Hud(font);
         player = new Player(batch);
         player.create(batch);
         platform = new Platform(batch, 800, 150);
@@ -44,6 +47,9 @@ public class Game extends ApplicationAdapter {
     }
 
     private void resetGame() {
+        itemManager.dispose();
+        platform.dispose();
+        player.dispose();
         gameOver = false;
         victory = false;
         player = new Player(batch);
@@ -65,7 +71,6 @@ public class Game extends ApplicationAdapter {
             player.update(delta);
             itemManager.update(delta);
 
-            // Colisão Player <-> Crystal
             for (FallingItem item : itemManager.getItems()) {
                 if (item instanceof Crystal && player.collidedWith(item)) {
                     itemManager.removeItem(item);
@@ -74,7 +79,6 @@ public class Game extends ApplicationAdapter {
                 }
             }
 
-            // Colisão Player <-> Rock (perde vida)
             for (FallingItem item : itemManager.getItems()) {
                 if (item instanceof Rock && player.collidedWith(item)) {
                     itemManager.removeItem(item);
@@ -83,7 +87,6 @@ public class Game extends ApplicationAdapter {
                 }
             }
 
-            // Colisão Player <-> Creature (perde vida)
             for (FallingItem item : itemManager.getItems()) {
                 if (item instanceof Creature && player.collidedWith(item)) {
                     itemManager.removeItem(item);
@@ -92,15 +95,14 @@ public class Game extends ApplicationAdapter {
                 }
             }
 
-            // Colisão Tool <-> Creature ou Rock (tool acerta)
             if (player.getTool() != null && player.getTool().isActive()) {
                 for (FallingItem item : itemManager.getItems()) {
                     if ((item instanceof Creature || item instanceof Rock) && player.getTool().collidedWith(item)) {
                         itemManager.removeItem(item);
                         if (item instanceof Creature) {
-                            player.addScore(20); // +20 pontos por acertar criatura
+                            player.addScore(20);
                         } else {
-                            player.addScore(5);  // +5 pontos por destruir pedra
+                            player.addScore(5);
                         }
                         player.getTool().deactivate();
                         break;
@@ -108,19 +110,16 @@ public class Game extends ApplicationAdapter {
                 }
             }
 
-            // Verificar vitória (10 cristais)
             if (player.getCrystalsCollected() >= 10) {
                 gameOver = true;
                 victory = true;
             }
 
-            // Verificar derrota (vida = 0)
             if (player.getLifes() <= 0) {
                 gameOver = true;
                 victory = false;
             }
         } else {
-            // Reiniciar com tecla R
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.R)) {
                 resetGame();
             }
@@ -128,19 +127,14 @@ public class Game extends ApplicationAdapter {
 
         batch.begin();
         backgroundManagement.render(batch);
-        
+
         if (gameOver) {
-            // Mensagem de vitória/derrota centrada
             String msg = victory ? "VITORIA! 10 cristais recolhidos!" : "DERROTA! Vidas esgotadas.";
             String restart = "Pressione R para jogar novamente";
             font.draw(batch, msg, 400, 400);
             font.draw(batch, restart, 400, 370);
         } else {
-            // HUD
-            font.draw(batch, "Vidas: " + player.getLifes(), 24, 690);
-            font.draw(batch, "Pontos: " + player.getScore(), 24, 660);
-            font.draw(batch, "Cristais: " + player.getCrystalsCollected(), 24, 630);
-            
+            hud.render(batch, player);
             platform.render();
             player.render();
             itemManager.render();
