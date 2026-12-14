@@ -9,6 +9,7 @@ public abstract class AnimatedSprite {
     protected float x, y;
     protected Rectangle boundingBox;
     protected SpriteBatch batch;
+    protected boolean collided;
     // insets para ajustar bounding box ao visual real (remove padding transparente)
     protected float insetLeft = 0, insetRight = 0, insetTop = 0, insetBottom = 0;
 
@@ -59,7 +60,7 @@ public abstract class AnimatedSprite {
         this.insetTop = top;
         this.insetBottom = bottom;
     }
-
+    
     public void dispose() {
         if (animator != null) {
             animator.dispose();
